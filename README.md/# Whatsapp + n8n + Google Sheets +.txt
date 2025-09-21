@@ -1,0 +1,48 @@
+# Whatsapp + n8n + Google Sheets + Agente de IA
+
+**Projeto:** Bot de atendimento via WhatsApp que coleta nome e número, salva em Google Sheets e realiza atendimento com um agente de IA (memória + ferramentas).
+
+## Visão geral
+Fluxo:
+1. Usuário envia mensagem via API do WhatsApp (Webhook).  
+2. n8n processa e filtra dados (nome, telefone).  
+3. Dados são salvos em **Google Sheets** (backup / CRM).  
+4. **Agente de IA** (OpenAI/Groq/Chat) realiza o atendimento, utiliza memória e ferramentas (ex.: calculadora, consulta na Wikipédia).  
+5. Resposta é enviada de volta ao usuário via API.
+
+## Estrutura do repositório
+├─ workflow/ # export do workflow do n8n (JSON)
+├─ screenshots/ # imagens e GIFs do fluxo
+├─ README.md
+├─ LICENSE
+└─ .gitignore
+
+
+## Como testar localmente
+> ⚠️ Não comite credenciais (tokens, Google API keys, etc.). Use variáveis de ambiente.
+
+1. Importe o arquivo `workflow/n8n-whatsapp-ai-workflow.json` em seu n8n: *Workflows → Import*  
+2. Configure credenciais no n8n:
+   - Webhook / WhatsApp API (URL do seu provedor)
+   - Google Sheets (OAuth/Service Account)
+   - OpenAI / modelo de IA (API key)
+3. Ative o workflow e teste enviando mensagem ao webhook.
+
+## Export do workflow
+- `workflow/n8n-whatsapp-ai-workflow.json` — export do n8n sem credenciais.  
+  Importante: esse arquivo **NÃO** contém tokens.
+
+## O que está demonstrado neste projeto
+- Conexão com APIs (WhatsApp) e webhooks.  
+- ETL simples (tratar dados → salvar no Sheets).  
+- Uso de agente de IA para diálogos com memória e ferramentas.  
+- Boas práticas: export de workflow, remoção de credenciais, documentação.
+
+## Possíveis aplicações
+- Pré-atendimento / triagem de clientes.  
+- Captura automática de leads e integração com CRM.  
+- Chatbot inteligente com fallback humano.
+
+## Créditos
+Desenvolvido por **Guilherme** — LinkedIn: [https://www.linkedin.com/in/guilherme-mazzo-bab201121/] GitHub: [https://github.com/Guilherme-Mazzo].
+
